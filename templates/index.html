@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Health Analyzer AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div id="home" class="screen">
+        <div class="box">
+            <h1>Health Analyzer</h1>
+            <button onclick="showScreen('menu')">Initialize System</button>
+        </div>
+    </div>
+
+    <div id="menu" class="screen" style="display:none;">
+        <div class="box">
+            <h2>Select Module</h2>
+            <button onclick="showScreen('prescription')">Prescription AI</button>
+            <button onclick="showScreen('blood')">Blood Sugar Analysis</button>
+            <button class="btn-secondary" onclick="showScreen('home')">Back</button>
+        </div>
+    </div>
+
+    <div id="prescription" class="screen" style="display:none;">
+        <div class="box">
+            <h2>Optical Scanner</h2>
+            <input type="file" id="imageInput">
+            <label><input type="checkbox" id="onlineScan" style="width:auto"> Send extracted text to OpenRouter for optional AI analysis</label>
+            <button onclick="analyzeMedicine()">Scan image</button>
+            <button class="btn-secondary" onclick="showScreen('menu')">Return</button>
+            <div id="loader" style="display:none;" class="spinner"></div>
+            <div id="medicineResult" class="result"></div>
+        </div>
+    </div>
+
+    <div id="blood" class="screen" style="display:none;">
+        <div class="box">
+            <h2>Bio-Metric Vitals</h2>
+            <input type="number" id="sugarInput" placeholder="Enter Sugar Level (mg/dL)">
+            <button onclick="analyzeBloodSugar()">Check Sugar</button>
+            <button class="btn-secondary" onclick="showScreen('menu')">Return</button>
+            <div id="bloodResult" class="result"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

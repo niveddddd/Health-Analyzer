@@ -1,0 +1,25 @@
+body {
+    margin: 0; font-family: 'Poppins', sans-serif; height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    background: linear-gradient(-45deg, #e0f2f1, #fce4ec, #e3f2fd, #f1f8e9);
+    background-size: 400% 400%; animation: lava 15s ease infinite;
+}
+@keyframes lava { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+.box {
+    background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(15px);
+    padding: 40px; border-radius: 30px; width: 350px; text-align: center;
+    border: 1px solid white;
+}
+
+button {
+    background: #a8dadc; color: #457b9d; border: none; padding: 15px;
+    margin: 10px 0; border-radius: 12px; width: 100%; font-weight: 600; cursor: pointer;
+}
+
+input { width: 90%; padding: 10px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #ccc; }
+
+.result { margin-top: 15px; padding: 15px; background: white; border-radius: 10px; font-size: 0.85rem; text-align: left; }
+
+.spinner { border: 3px solid #f3f3f3; border-top: 3px solid #457b9d; width: 20px; height: 20px; border-radius: 50%; animation: spin 1s linear infinite; margin: 10px auto; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
